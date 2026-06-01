@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 21: Picture Perfect | South A Cluster 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* PAGE ROOT VARIABLES */
+:root {
+  /* Source of Unity — orange */
+  --accent:        #F97316;
+  --accent-soft:   #FFF7ED;
+  --accent-border: #FED7AA;
+  --accent-text:   #9A3412;
+  --accent-dim:    rgba(249,115,22,0.10);
+  --charcoal:   #2E2E2E;
+  --gray:       #6B7280;
+  --gray-light: #9CA3AF;
+  --line:       rgba(46,46,46,0.1);
+  --white:      #FFFFFF;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+/* PAGE LAYOUT */
+body { font-family: var(--font-body); background: #fdf8f3; color: var(--charcoal); overflow-x: hidden; min-height: 100vh; }
+body::before { content: ''; position: fixed; inset: 0; background: linear-gradient(135deg, #fdf3ea 0%, #fdd9b0 100%); pointer-events: none; }
+.page-shell { position: relative; z-index: 1; }
+/* HEADER & NAV */
+.page-header { padding: clamp(3rem,6vw,5rem) clamp(1.5rem,4vw,4rem); max-width: 1180px; margin: 0 auto; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.brand-row a { color: var(--charcoal); text-decoration: none; font-family: var(--font-display); font-size: 1.1rem; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.65rem 0.85rem; border-radius: 999px; transition: background 0.25s, color 0.25s; }
+.nav-links a:hover { background: rgba(249,115,22,0.10); color: var(--charcoal); }
+.identity-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); border-radius: 999px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; margin-bottom: 1rem; }
+.identity-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+/* HERO SECTION */
+.hero { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.5rem,4vw,4rem) 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+@media (max-width: 768px) { .hero { grid-template-columns: 1fr; gap: 2rem; } }
+.topic-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+.topic-tag::before { content: ''; width: 20px; height: 2px; background: var(--accent); border-radius: 2px; }
+.topic-number { font-family: var(--font-display); font-size: clamp(5rem,12vw,9rem); line-height: 0.85; color: rgba(249,115,22,0.10); margin-bottom: -1.5rem; display: block; }
+/* HERO TITLE */
+.topic-title { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); line-height: 1; margin-bottom: 1.5rem; }
+.meta-strip { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.meta-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.2rem; }
+.meta-value { font-size: 1rem; color: var(--charcoal); font-weight: 500; }
+.meta-value em { font-style: italic; color: var(--gray); }
+.source-badge { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-light); margin-bottom: 0.75rem; display: block; }
+.manual-card { background: var(--white); border: 1.5px solid var(--accent-border); border-radius: 16px; padding: 1.75rem 2rem; box-shadow: 0 16px 40px rgba(249,115,22,0.09); position: relative; overflow: hidden; }
+.manual-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); border-radius: 16px 16px 0 0; }
+.manual-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.manual-source-tag { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-light); background: rgba(46,46,46,0.05); padding: 0.3rem 0.6rem; border-radius: 999px; }
+.manual-year-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 1px; }
+.manual-card-title { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 0.3rem; }
+.manual-card-sub { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.5rem; font-style: italic; }
+.divider { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+/* CONTENT AREA */
+.content-area { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.5rem,4vw,4rem) 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 768px) { .content-area { grid-template-columns: 1fr; } }
+.content-card { background: var(--white); border: 1.5px solid var(--accent-border); border-radius: 20px; padding: 1.75rem 2rem; box-shadow: 0 10px 24px rgba(249,115,22,0.07); }
+.content-card.full-width { grid-column: 1 / -1; }
+.content-card h3 { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-text); font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.content-card h3::before { content: ''; width: 16px; height: 2px; background: var(--accent); border-radius: 2px; }
+.number-accent { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; margin-right: 0.5rem; flex-shrink: 0; border: 1px solid var(--accent-border); }
+.numbered-item { display: flex; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.75; }
+.numbered-item-text { flex: 1; }
+.bullet-group { margin: 0.5rem 0 0.2rem 0.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.bullet-item { font-size: 0.9rem; line-height: 1.7; color: var(--charcoal); display: flex; align-items: flex-start; gap: 0.55rem; }
+.bullet-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 0.55rem; }
+.scripture-block { background: var(--accent-dim); border: 1px dashed var(--accent-border); border-radius: 12px; padding: 1rem 1.25rem; font-size: 0.88rem; font-style: italic; line-height: 1.85; color: var(--gray); margin-top: 0.75rem; }
+.scripture-block strong { display: block; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-text); font-weight: 700; margin-bottom: 0.35rem; font-style: normal; }
+.reading-block { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 1rem 1.25rem; margin: 0.75rem 0; font-size: 0.9rem; line-height: 1.85; color: var(--charcoal); }
+.symbol-item { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.92rem; line-height: 1.75; }
+.symbol-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 2.8rem; padding: 0.2rem 0.5rem; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; text-align: center; line-height: 1.4; }
+.family-trait { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.55rem; font-size: 0.92rem; line-height: 1.75; }
+.family-trait::before { content: '✦'; color: var(--accent); font-size: 0.65rem; flex-shrink: 0; margin-top: 0.35rem; }
+.back-link { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--accent-text); font-weight: 700; text-decoration: none; font-size: 0.95rem; transition: gap 0.2s; }
+.back-link:hover { gap: 0.85rem; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page-shell">
+    <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="brand-row">
+      <a href="household-manual.html">← South A Cluster 1</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#identities">Identities</a>
+        <a href="index.html#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+        <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="identity-badge"><span class="identity-badge-dot"></span>Source of Unity</div>
+      <div class="topic-tag">Household Manual · Year 1</div>
+      <span class="topic-number">21</span>
+      <h1 class="topic-title">Picture Perfect</h1>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <div class="meta-label">Value</div>
+          <div class="meta-value">Appreciation for God's Plan for the Family</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Anchor Verse</div>
+          <div class="meta-value"><em>"Know that I am with you; I will protect you wherever you go, and bring you back to this land. I will never leave you until I have done what I promised you." (Gen. 28:15)</em></div>
+        </div>
+      </div>
+      <a href="household-manual.html" class="back-link">← Back to Household Manual</a>
+    </div>
+    <div class="hero-right">
+      <span class="source-badge">Source · CFC Youth for Christ · Household Assembly Manual</span>
+      <div class="manual-card">
+        <div class="manual-card-header">
+          <span class="manual-source-tag">CFC · Youth for Christ</span>
+          <span class="manual-year-tag">Year 1</span>
+        </div>
+        <div class="manual-card-title">Topic 21</div>
+        <div class="manual-card-sub">Household Assembly Manual</div>
+        <hr class="divider">
+        <p style="font-size:0.9rem; color:var(--gray); line-height:1.8;">God has a beautiful plan in mind for every family. Even if our families fall short of the ideal, He is continually at work — protecting, providing, and calling us to trust in His promises for our homes.</p>
+      </div>
+    </div>
+  </section>
+
+        <!-- CONTENT -->
+  <section class="content-area">
+
+    <div class="content-card">
+      <h3>Objectives</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">To help the members realize that God has a special plan for their families.</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">To give the YFC a picture of a true Christian family.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>Mechanics</h3>
+      <div class="numbered-item">
+        <span class="number-accent">1</span>
+        <span class="numbered-item-text">Beforehand, the Household Head draws/obtains pictures of the following objects:
+          <div class="bullet-group">
+            <div class="bullet-item">A house with a door</div>
+            <div class="bullet-item">A flower pot</div>
+            <div class="bullet-item">A pair of slippers</div>
+            <div class="bullet-item">A flight of stairs</div>
+            <div class="bullet-item">A house with foundation</div>
+          </div>
+          On the day of the Household and before the members arrive at the venue, the Household Head cuts out a piece of every picture and hides the pieces all over the venue. Ensuring that the hidden objects form one half of the whole picture (e.g. one of the foundations of the house, the flower form the pot, etc.).
+        </span>
+      </div>
+      <div class="numbered-item">
+        <span class="number-accent">2</span>
+        <span class="numbered-item-text">The Household Head then distributes to each member a given picture of the one half of the objects that is hidden. The list will then look like this:
+          <div class="bullet-group">
+            <div class="bullet-item">A house without a door</div>
+            <div class="bullet-item">A flower without a pot</div>
+            <div class="bullet-item">A slipper without a pair</div>
+            <div class="bullet-item">Stair with broken steps</div>
+            <div class="bullet-item">A house lacking with one of its foundations</div>
+          </div>
+        </span>
+      </div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">The members are given five (5) minutes to look for the missing objects around the area.</span></div>
+      <div class="numbered-item"><span class="number-accent">4</span><span class="numbered-item-text">The Household Head then leads them to group discussion.</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>Guide Questions</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">How do you see/perceive your own family? Does it lack anything?</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">What do you think will make it "perfect" or "complete"?</span></div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">What character/value or principle that you have in your family that you truly value and love the most?</span></div>
+    </div>
+
+    <div class="content-card">
+      <h3>What a True Christian Family Looks Like</h3>
+      <p style="font-size:0.9rem; color:var(--gray); line-height:1.8; margin-bottom:1rem;">You were all asked how you think your families will be perfect and complete. It is only God who can do it for us. When He created our families, He had a beautiful plan in mind.</p>
+      <div class="family-trait">A family that nurtures us with Christian values.</div>
+      <div class="family-trait">A family that is a source of love and care.</div>
+      <div class="family-trait">A family that promotes healing, forgiveness, trust and respect.</div>
+      <p style="font-size:0.9rem; color:var(--charcoal); line-height:1.85; margin-top:1rem;">God's purpose for us is to respect our father and mother and love our brothers and sisters at all cost. God's purpose for our parents is to protect, provide, pastor, and love us back. Right now, our families may be completely different from the picture of a perfect family. It may be different from the ideal family shown to us through the family of Joseph, Mary and Jesus.</p>
+      <p style="font-size:0.9rem; color:var(--charcoal); line-height:1.85; margin-top:0.75rem;">But this doesn't mean that we should be ashamed of our families or be hurt when they don't act the way that we want them to. We must all remember that God has a plan, and we must hang on to His promises. God will slowly fix our families as we live day by day. What we can do now is to start praying for them. Let us pray to God and ask for the grace to make us understand our families more, and grant us the patience in waiting for the fulfillment of His plans for our families to be revealed.</p>
+    </div>
+
+    <div class="content-card full-width">
+      <h3>Lessons</h3>
+      <p style="font-size:0.95rem; line-height:1.85; color:var(--charcoal); margin-bottom:1.25rem;">In the activity, we see pictures of some things that are not made perfect and complete. Just like what we shared, the pictures are symbolisms of things that may be lacking in our own respective families.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+        <div class="symbol-item"><span class="symbol-tag">No door</span><span>A house without a door — there is no sense of openness among the family members, good communication among them is not established.</span></div>
+        <div class="symbol-item"><span class="symbol-tag">No pot</span><span>A flower without a pot — not grounded/rooted on Christ.</span></div>
+        <div class="symbol-item"><span class="symbol-tag">One slipper</span><span>A slipper without a pair — incomplete parents or incomplete parent figure.</span></div>
+        <div class="symbol-item"><span class="symbol-tag">Broken steps</span><span>Stairs with broken steps — brokenness among family members; conflicts that the family are currently dealing with.</span></div>
+        <div class="symbol-item" style="grid-column: 1 / -1;"><span class="symbol-tag">No foundation</span><span>A house lacking one of its foundations — lacks of love/no sense of belongingness.</span></div>
+      </div>
+    </div>
+
+    <div class="content-card full-width">
+      <h3>Action Plan</h3>
+      <div class="numbered-item">
+        <span class="number-accent">1</span>
+        <span class="numbered-item-text">List three (3) concrete things that you will do to help your family become a true Christian family. Pray for God's grace as you try to act on these things.</span>
+      </div>
+    </div>
+
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 5: Meakness, Not Weakness | South A Cluster 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* PAGE ROOT VARIABLES */
+:root {
+  --yellow: #fad584;
+  --yellow-soft: #FFF8EC;
+  --charcoal: #2E2E2E;
+  --gray: #6B7280;
+  --gray-light: #9CA3AF;
+  --line: rgba(46,46,46,0.1);
+  --white: #FFFFFF;
+  --cream: #FAF9F7;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+/* PAGE LAYOUT */
+body {
+  font-family: var(--font-body);
+  background: #fbf8f6;
+  color: var(--charcoal);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #f5f3ed 0%, #fae0a9 100%);
+  pointer-events: none;
+}
+.page-shell { position: relative; z-index: 1; }
+/* HEADER & NAV */
+.page-header {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  max-width: 1180px; margin: 0 auto;
+}
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.brand-row a { color: var(--charcoal); text-decoration: none; font-family: var(--font-display); font-size: 1.1rem; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  padding: 0.65rem 0.85rem; border-radius: 999px; transition: background 0.25s, color 0.25s;
+}
+.nav-links a:hover { background: rgba(200,34,28,0.08); color: var(--charcoal); }
+/* HERO SECTION */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 768px) { .hero { grid-template-columns: 1fr; gap: 2rem; } }
+.topic-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--yellow); margin-bottom: 0.8rem;
+}
+.topic-tag::before { content: ''; width: 20px; height: 2px; background: var(--yellow); border-radius: 2px; }
+.topic-number {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 0.85;
+  color: rgba(200, 177, 28, 0.113);
+  margin-bottom: -1.5rem;
+  display: block;
+}
+/* HERO TITLE */
+.topic-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.meta-strip {
+  display: flex; flex-direction: column; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.meta-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--yellow); font-weight: 700; margin-bottom: 0.2rem;
+}
+.meta-value { font-size: 1rem; color: var(--charcoal); font-weight: 500; }
+.meta-value em { font-style: italic; color: var(--gray); }
+.source-badge {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); margin-bottom: 0.75rem; display: block;
+}
+.manual-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 16px 40px rgba(46,46,46,0.07);
+  position: relative;
+  overflow: hidden;
+}
+.manual-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--yellow);
+  border-radius: 16px 16px 0 0;
+}
+.manual-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.manual-source-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); background: rgba(46,46,46,0.05); padding: 0.3rem 0.6rem; border-radius: 999px;
+}
+.manual-year-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; color: var(--yellow); letter-spacing: 1px;
+}
+.manual-card-title {
+  font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 0.3rem;
+}
+.manual-card-sub { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.5rem; font-style: italic; }
+.divider { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+/* CONTENT AREA */
+.content-area {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 768px) { .content-area { grid-template-columns: 1fr; } }
+.content-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 10px 24px rgba(46,46,46,0.04);
+}
+.content-card.full-width { grid-column: 1 / -1; }
+.content-card h3 {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--yellow); font-weight: 700; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.content-card h3::before { content: ''; width: 16px; height: 2px; background: var(--yellow); border-radius: 2px; }
+.content-card ol, .content-card ul {
+  padding-left: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.content-card li {
+  font-size: 0.95rem; color: var(--charcoal); line-height: 1.75;
+}
+.content-card li::marker { color: var(--yellow); font-weight: 700; }
+.number-accent {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--yellow-soft); color: var(--yellow);
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  margin-right: 0.5rem; flex-shrink: 0;
+}
+.numbered-item { display: flex; align-items: flex-start; gap: 0; margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.75; }
+.numbered-item-text { flex: 1; }
+.back-wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: var(--yellow); font-weight: 700; text-decoration: none; font-size: 0.95rem;
+  transition: gap 0.2s;
+}
+.back-link:hover { gap: 0.85rem; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+    <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="brand-row">
+      <a href="household-manual.html">← South A Cluster 1</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#identities">Identities</a>
+        <a href="index.html#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+        <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="topic-tag">Household Manual · Year 1</div>
+      <span class="topic-number">08</span>
+      <h1 class="topic-title">Take the Lead</h1>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <div class="meta-label">Value</div>
+          <div class="meta-value">Initiative and Perseverance</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Anchor Verse</div>
+          <div class="meta-value"><em>“Then I heard the Voice of the Lord saying, ‘Whom shall I send? Who will go for us?’ ‘Here I am,’ I said, ‘Send me!’” (Isaiah 6:8)</em></div>
+        </div>
+      </div>
+      <!-- BACK LINK -->
+        <div class="back-wrap">
+        <a href="household-manual.html" class="back-link">← Back to Household Manual</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <span class="source-badge">Source · CFC Youth for Christ · Household Assembly Manual</span>
+      <div class="manual-card">
+        <div class="manual-card-header">
+          <span class="manual-source-tag">CFC · Youth for Christ</span>
+          <span class="manual-year-tag">Year 1</span>
+        </div>
+        <div class="manual-card-title">Topic 8</div>
+        <div class="manual-card-sub">Household Assembly Manual</div>
+        <hr class="divider">
+        <p style="font-size:0.9rem; color:var(--gray); line-height:1.8;">
+          This topic encourages every member to take initiative and say “Here I am,” stepping forward in leadership and service for God’s work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+        <!-- CONTENT -->
+  <section class="content-area">
+    <div class="content-card">
+      <h3>Objectives</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">To be empowered to have the initiative of living out one’s faith in YFC.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">To be encouraged to continue to serve the community despite hindrances that the members may face.</span></div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3>Mechanics</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Read the story in the Bible from Luke, Chapter 5, Anchor Verses 17-19. (Jesus Heals a Paralyzed Man).</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Proceed to sharing and group discussion using the Guide Questions below.</span></div>
+      </div>
+    </div>
+    <div class="content-card">
+      <h3>Guide Questions</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">What is your understanding of the value called “initiative”?</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Cite specific situations or aspects in your life wherein you practice this value the most.</span></div>
+        <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">How were you able to persevere in these situations?</span></div>
+        <div class="numbered-item"><span class="number-accent">4</span><span class="numbered-item-text">How can you grow in this value and apply it in your everyday life?</span></div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3>Lessons</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Time is gold and precious. We should manage our time properly by focusing on our goals and being determined to accomplish it.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Spend time wisely. Don’t wait for tomorrow for the things we can do and finish today (e.g. assignments for school).</span></div>
+        <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Be determined to finish all our tasks on time.</span></div>
+        <div class="numbered-item"><span class="number-accent">4</span><span class="numbered-item-text">“Lazy people who refuse to work are only killing themselves.” (Proverbs 21:25)</span></div>
+        <div class="numbered-item"><span class="number-accent">5</span><span class="numbered-item-text">Work hard, be determined. Be like the Turtle. We should take full responsibility of our actions by focusing on our work and being determined to accomplish it excellently.</span></div>
+        <div class="numbered-item"><span class="number-accent">6</span><span class="numbered-item-text">God deserves only the best from us. We must give our best and focus on everything that we are called to do.</span></div>
+
+      </div>
+    </div>
+
+    <div class="content-card full-width">
+      <h3>Action Plan</h3>
+      <div style="display:grid; grid-template-columns:1fr; gap:1rem;">
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Make a time table of your activities each day until the next household. Assess yourself everyday if you have followed your schedule correctly and if you have achieved all your goals excellently. If there were times that you failed to follow your set activities or do things on time, make adjustments and try to remember the value of focus and determination. Remember to also apply this in your responsibilities at home, in school, in church and in your community.</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

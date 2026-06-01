@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Household Manual | South A Cluster 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    /* ─── RESET ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* ─── VARIABLES ─────────────────────────────────── */
+    :root {
+      /* Core palette */
+      --red:        #C8221C;
+      --red-hover:  #A81A15;
+      --red-soft:   #FCEAEA;
+      --red-muted:  #F5D5D5;
+      --charcoal:   #2E2E2E;
+      --charcoal-2: #444444;
+      --gray:       #6B7280;
+      --gray-light: #9CA3AF;
+      --line:       rgba(46, 46, 46, 0.1);
+      --off-white:  #F8F7F5;
+      --cream:      #FAF9F7;
+      --white:      #FFFFFF;
+
+      /* Fonts */
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+
+      /* Identity: Missionary */
+      --id-missionary-bg:     #EEF4FF;
+      --id-missionary-border: #BFCFFF;
+      --id-missionary-text:   #2244AA;
+      --id-missionary-dot:    #3B6BE8;
+
+      /* Identity: Model of Excellence */
+      --id-excellence-bg:     #FFF8EC;
+      --id-excellence-border: #FDDFA0;
+      --id-excellence-text:   #8A5C00;
+      --id-excellence-dot:    #E09000;
+
+      /* Identity: Champion of the Poor */
+      --id-poor-bg:     #F0FDF4;
+      --id-poor-border: #A7DFBC;
+      --id-poor-text:   #166534;
+      --id-poor-dot:    #22C55E;
+
+      /* Identity: Patriot */
+      --id-patriot-bg:     #FFF1F2;
+      --id-patriot-border: #FECDD3;
+      --id-patriot-text:   #9F1239;
+      --id-patriot-dot:    #F43F5E;
+
+      /* Identity: 100% Free */
+      --id-free-bg:     #F5F3FF;
+      --id-free-border: #D4C9FD;
+      --id-free-text:   #4C1D95;
+      --id-free-dot:    #8B5CF6;
+
+      /* Identity: Single-minded for God */
+      --id-singleminded-bg:     #F0F9FF;
+      --id-singleminded-border: #BAE6FD;
+      --id-singleminded-text:   #075985;
+      --id-singleminded-dot:    #0EA5E9;
+
+      /* Identity: Source of Unity */
+      --id-unity-bg:     #FFF7ED;
+      --id-unity-border: #FED7AA;
+      --id-unity-text:   #9A3412;
+      --id-unity-dot:    #F97316;
+    }
+
+    /* ─── BASE ───────────────────────────────────────── */
+    body {
+      font-family: var(--font-body);
+      background: var(--off-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: 66px;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-mark {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .nav-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--charcoal);
+    }
+
+    .nav-brand-text span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover      { color: var(--charcoal); }
+    .nav-links a.active     { color: var(--charcoal); font-weight: 700; }
+
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 7px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--red-hover) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      padding: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transform-origin: center;
+      transition:
+        transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity   0.25s ease,
+        width     0.3s  ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none; /* shown via media query */
+    }
+
+    .mobile-nav a {
+      display: block;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover      { color: var(--red); }
+
+    /* ─── PAGE HEADER ────────────────────────────────── */
+    .page-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding:
+        clamp(2.5rem, 5vw, 4rem)
+        clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .page-header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .breadcrumb-sep { color: var(--gray-light); }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 0.9;
+      letter-spacing: 1px;
+      margin-bottom: 0.9rem;
+    }
+
+    .page-copy {
+      max-width: 600px;
+      color: var(--gray);
+      font-size: 0.96rem;
+      line-height: 1.9;
+    }
+
+    .page-link {
+      margin-top: 1.2rem;
+    }
+
+    .page-link a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── LEGEND BAR ─────────────────────────────────── */
+    .legend-bar {
+      position: sticky;
+      top: 66px;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .legend-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-right: 0.5rem;
+      white-space: nowrap;
+    }
+
+    /* Shared legend pill */
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .legend-pill:hover { opacity: 0.75; }
+
+    .legend-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Legend pill color variants */
+    .lp-missionary {
+      background: var(--id-missionary-bg);
+      border-color: var(--id-missionary-border);
+      color: var(--id-missionary-text);
+    }
+    .lp-missionary .legend-pill-dot { background: var(--id-missionary-dot); }
+
+    .lp-excellence {
+      background: var(--id-excellence-bg);
+      border-color: var(--id-excellence-border);
+      color: var(--id-excellence-text);
+    }
+    .lp-excellence .legend-pill-dot { background: var(--id-excellence-dot); }
+
+    .lp-poor {
+      background: var(--id-poor-bg);
+      border-color: var(--id-poor-border);
+      color: var(--id-poor-text);
+    }
+    .lp-poor .legend-pill-dot { background: var(--id-poor-dot); }
+
+    .lp-patriot {
+      background: var(--id-patriot-bg);
+      border-color: var(--id-patriot-border);
+      color: var(--id-patriot-text);
+    }
+    .lp-patriot .legend-pill-dot { background: var(--id-patriot-dot); }
+
+    .lp-free {
+      background: var(--id-free-bg);
+      border-color: var(--id-free-border);
+      color: var(--id-free-text);
+    }
+    .lp-free .legend-pill-dot { background: var(--id-free-dot); }
+
+    .lp-singleminded {
+      background: var(--id-singleminded-bg);
+      border-color: var(--id-singleminded-border);
+      color: var(--id-singleminded-text);
+    }
+    .lp-singleminded .legend-pill-dot { background: var(--id-singleminded-dot); }
+
+    .lp-unity {
+      background: var(--id-unity-bg);
+      border-color: var(--id-unity-border);
+      color: var(--id-unity-text);
+    }
+    .lp-unity .legend-pill-dot { background: var(--id-unity-dot); }
+
+    /* ─── YEAR BLOCK ─────────────────────────────────── */
+    .year-block {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding:
+        clamp(2.5rem, 5vw, 4rem)
+        clamp(1.5rem, 5vw, 4rem);
+    }
+
+    .year-divider {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 1.2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .year-number {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 10vw, 8rem);
+      line-height: 0.85;
+      color: rgba(46, 46, 46, 0.06);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .year-info { padding-bottom: 0.3rem; }
+
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--red);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+
+    .year-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .year-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    .year-count {
+      margin-left: auto;
+      align-self: flex-end;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      padding-bottom: 0.5rem;
+      white-space: nowrap;
+    }
+
+    /* ─── TOPIC GRID ─────────────────────────────────── */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    /* ─── TOPIC CARD ─────────────────────────────────── */
+    .topic-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      padding: 1.4rem 1.5rem 1.3rem;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      will-change: transform;
+      transition:
+        transform    0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow   0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.25s;
+    }
+
+    /* Coloured top accent bar — revealed on hover */
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 16px 16px 0 0;
+      background: var(--card-accent, var(--red));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(46, 46, 46, 0.09);
+    }
+
+    .topic-card:hover::before { opacity: 1; }
+
+    /* Card identity colour variants */
+    .card-missionary {
+      background: var(--id-missionary-bg);
+      border-color: var(--id-missionary-border);
+      --card-accent: var(--id-missionary-dot);
+    }
+    .card-missionary:hover {
+      border-color: var(--id-missionary-dot);
+      box-shadow: 0 16px 36px rgba(59, 107, 232, 0.12);
+    }
+
+    .card-excellence {
+      background: var(--id-excellence-bg);
+      border-color: var(--id-excellence-border);
+      --card-accent: var(--id-excellence-dot);
+    }
+    .card-excellence:hover {
+      border-color: var(--id-excellence-dot);
+      box-shadow: 0 16px 36px rgba(224, 144, 0, 0.12);
+    }
+
+    .card-poor {
+      background: var(--id-poor-bg);
+      border-color: var(--id-poor-border);
+      --card-accent: var(--id-poor-dot);
+    }
+    .card-poor:hover {
+      border-color: var(--id-poor-dot);
+      box-shadow: 0 16px 36px rgba(34, 197, 94, 0.12);
+    }
+
+    .card-patriot {
+      background: var(--id-patriot-bg);
+      border-color: var(--id-patriot-border);
+      --card-accent: var(--id-patriot-dot);
+    }
+    .card-patriot:hover {
+      border-color: var(--id-patriot-dot);
+      box-shadow: 0 16px 36px rgba(244, 63, 94, 0.12);
+    }
+
+    .card-free {
+      background: var(--id-free-bg);
+      border-color: var(--id-free-border);
+      --card-accent: var(--id-free-dot);
+    }
+    .card-free:hover {
+      border-color: var(--id-free-dot);
+      box-shadow: 0 16px 36px rgba(139, 92, 246, 0.12);
+    }
+
+    .card-singleminded {
+      background: var(--id-singleminded-bg);
+      border-color: var(--id-singleminded-border);
+      --card-accent: var(--id-singleminded-dot);
+    }
+    .card-singleminded:hover {
+      border-color: var(--id-singleminded-dot);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.12);
+    }
+
+    .card-unity {
+      background: var(--id-unity-bg);
+      border-color: var(--id-unity-border);
+      --card-accent: var(--id-unity-dot);
+    }
+    .card-unity:hover {
+      border-color: var(--id-unity-dot);
+      box-shadow: 0 16px 36px rgba(249, 115, 22, 0.12);
+    }
+
+    /* Card internals */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      color: var(--gray-light);
+    }
+
+    .card-id-tag {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    /* Tag colour variants */
+    .tag-missionary   { background: var(--id-missionary-bg);   border-color: var(--id-missionary-border);   color: var(--id-missionary-text); }
+    .tag-excellence   { background: var(--id-excellence-bg);   border-color: var(--id-excellence-border);   color: var(--id-excellence-text); }
+    .tag-poor         { background: var(--id-poor-bg);         border-color: var(--id-poor-border);         color: var(--id-poor-text); }
+    .tag-patriot      { background: var(--id-patriot-bg);      border-color: var(--id-patriot-border);      color: var(--id-patriot-text); }
+    .tag-free         { background: var(--id-free-bg);         border-color: var(--id-free-border);         color: var(--id-free-text); }
+    .tag-singleminded { background: var(--id-singleminded-bg); border-color: var(--id-singleminded-border); color: var(--id-singleminded-text); }
+    .tag-unity        { background: var(--id-unity-bg);        border-color: var(--id-unity-border);        color: var(--id-unity-text); }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1.05;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Description — fades in on hover */
+    .card-value {
+      flex: 1;
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.65;
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity   0.35s ease,
+        transform 0.35s ease;
+    }
+
+    .topic-card:hover .card-value {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.9rem;
+    }
+
+    .card-arrow {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    .card-arrow::after { content: '→'; }
+
+    .topic-card:hover .card-arrow {
+      color: var(--card-accent, var(--red));
+      gap: 8px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .footer {
+      background: #2E2E2E;
+      padding: 2.8rem clamp(1.5rem, 6vw, 5rem);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 3px;
+    }
+
+    .footer-brand span { color: var(--red); }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: rgba(255, 255, 255, 0.18);
+    }
+
+    .page-bottom { height: 5rem; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 680px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+
+      .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 66px; left: 0; right: 0;
+        z-index: 99;
+        padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height     0.4s cubic-bezier(0.23, 1, 0.32, 1),
+          padding-top    0.35s ease,
+          padding-bottom 0.35s ease;
+      }
+
+      .mobile-nav.open {
+        max-height: 400px;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      .legend-bar    { top: 66px; }
+
+      .topics-grid   { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+      .year-number   { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav>
+    <a href="trial.html" class="nav-brand">
+      <div class="nav-mark">
+        <img src="assets/navlog.png" alt="South A Logo" width="100" height="100">
+      </div>
+      <div class="nav-brand-text">
+        CFC - YFC SOUTH <span>A</span> CLUSTER 1
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="trial.html#about">About</a></li>
+      <li><a href="trial.html#identities">Identities</a></li>
+      <li><a href="trial.html#events">Events</a></li>
+      <li><a href="household-manual.html" class="active">Household Manual</a></li>
+      <li><a href="trial.html#contact" class="nav-cta">Get Involved</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="trial.html#about"      onclick="closeMobileNav()">About</a>
+    <a href="trial.html#identities" onclick="closeMobileNav()">Identities</a>
+    <a href="trial.html#events"     onclick="closeMobileNav()">Events</a>
+    <a href="household-manual.html" onclick="closeMobileNav()">Household Manual</a>
+    <a href="trial.html#contact"    onclick="closeMobileNav()">Get Involved</a>
+  </div>
+
+  <!-- ─── PAGE HEADER ────── -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb">
+        <a href="trial.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Household Manual</span>
+      </div>
+      <div class="page-eyebrow">CFC Youth for Christ</div>
+      <h1 class="page-title">Household<br>Topic Manual</h1>
+      <p class="page-copy">
+        23 meaningful topics going all over the identities. Hover each card to see
+        the core value, click to open the full version.
+      </p>
+      <p class="page-link">
+        <a href="https://cfcyouthforchrist.net/" target="_blank" rel="noopener noreferrer">Learn more about YFC Philippines</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ─── IDENTITY LEGEND ───────────────────────────── -->
+  <div class="legend-bar">
+    <div class="legend-bar-inner">
+      <span class="legend-label">Identity</span>
+      <span class="legend-pill lp-missionary">
+        <span class="legend-pill-dot"></span>Missionary
+      </span>
+      <span class="legend-pill lp-excellence">
+        <span class="legend-pill-dot"></span>Model of Excellence
+      </span>
+      <span class="legend-pill lp-poor">
+        <span class="legend-pill-dot"></span>Champion of the Poor
+      </span>
+      <span class="legend-pill lp-patriot">
+        <span class="legend-pill-dot"></span>Patriotic
+      </span>
+      <span class="legend-pill lp-free">
+        <span class="legend-pill-dot"></span>100% Free
+      </span>
+      <span class="legend-pill lp-singleminded">
+        <span class="legend-pill-dot"></span>Single Minded for God
+      </span>
+      <span class="legend-pill lp-unity">
+        <span class="legend-pill-dot"></span>Source of Unity
+      </span>
+    </div>
+  </div>
+
+  <!-- ─── YEAR 1 ────────────────────────────────────── -->
+  <div class="year-block">
+
+    <div class="year-divider">
+      <div class="year-number">01</div>
+      <div class="year-info">
+        <div class="year-badge">Year One</div>
+        <div class="year-name">Attraction</div>
+        <div class="year-subtitle">Knowing the Faith · Topics 1–23</div>
+      </div>
+      <div class="year-count">23 Topics</div>
+    </div>
+
+    <div class="topics-grid">
+
+      <!-- ── MISSIONARY (01–04) ── -->
+      <a href="topic1.html" class="topic-card card-missionary">
+        <div>
+          <div class="card-top">
+            <span class="card-num">01</span>
+            <span class="card-id-tag tag-missionary">Missionary</span>
+          </div>
+          <div class="card-title">You're Invited</div>
+          <div class="card-value">Eagerness to take part in the activities of our community.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic2.html" class="topic-card card-missionary">
+        <div>
+          <div class="card-top">
+            <span class="card-num">02</span>
+            <span class="card-id-tag tag-missionary">Missionary</span>
+          </div>
+          <div class="card-title">When I'm With You</div>
+          <div class="card-value">Appreciating and living out the joy and beauty of Prayer and Worship.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic3.html" class="topic-card card-missionary">
+        <div>
+          <div class="card-top">
+            <span class="card-num">03</span>
+            <span class="card-id-tag tag-missionary">Missionary</span>
+          </div>
+          <div class="card-title">Take My Hand</div>
+          <div class="card-value">Trusting Others.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic4.html" class="topic-card card-missionary">
+        <div>
+          <div class="card-top">
+            <span class="card-num">04</span>
+            <span class="card-id-tag tag-missionary">Missionary</span>
+          </div>
+          <div class="card-title">Ears of Joy</div>
+          <div class="card-value">Humility and Respect through the art of Listening.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── MODEL OF EXCELLENCE (05–08) ── -->
+      <a href="topic5.html" class="topic-card card-excellence">
+        <div>
+          <div class="card-top">
+            <span class="card-num">05</span>
+            <span class="card-id-tag tag-excellence">Excellence</span>
+          </div>
+          <div class="card-title">Meekness, Not Weakness</div>
+          <div class="card-value">Humility in accepting our own weaknesses.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic6.html" class="topic-card card-excellence">
+        <div>
+          <div class="card-top">
+            <span class="card-num">06</span>
+            <span class="card-id-tag tag-excellence">Excellence</span>
+          </div>
+          <div class="card-title">Silent Mode</div>
+          <div class="card-value">Growing in our prayer time.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic7.html" class="topic-card card-excellence">
+        <div>
+          <div class="card-top">
+            <span class="card-num">07</span>
+            <span class="card-id-tag tag-excellence">Excellence</span>
+          </div>
+          <div class="card-title">Rabbit or Turtle</div>
+          <div class="card-value">Focus and Determination.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic8.html" class="topic-card card-excellence">
+        <div>
+          <div class="card-top">
+            <span class="card-num">08</span>
+            <span class="card-id-tag tag-excellence">Excellence</span>
+          </div>
+          <div class="card-title">Take The Lead</div>
+          <div class="card-value">Initiative and Perseverance.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── CHAMPION OF THE POOR (09–11) ── -->
+      <a href="topic9.html" class="topic-card card-poor">
+        <div>
+          <div class="card-top">
+            <span class="card-num">09</span>
+            <span class="card-id-tag tag-poor">Champion</span>
+          </div>
+          <div class="card-title">Nothing More</div>
+          <div class="card-value">Contentment.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic10.html" class="topic-card card-poor">
+        <div>
+          <div class="card-top">
+            <span class="card-num">10</span>
+            <span class="card-id-tag tag-poor">Champion</span>
+          </div>
+          <div class="card-title">Simply JC</div>
+          <div class="card-value">Simplicity.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic11.html" class="topic-card card-poor">
+        <div>
+          <div class="card-top">
+            <span class="card-num">11</span>
+            <span class="card-id-tag tag-poor">Champion</span>
+          </div>
+          <div class="card-title">Genuine Love, Genuine Service</div>
+          <div class="card-value">Servanthood.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── PATRIOTIC (12–14) ── -->
+      <a href="topic12.html" class="topic-card card-patriot">
+        <div>
+          <div class="card-top">
+            <span class="card-num">12</span>
+            <span class="card-id-tag tag-patriot">Patriotic</span>
+          </div>
+          <div class="card-title">Be Loyal</div>
+          <div class="card-value">Loyalty to our heritage and our roots.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic13.html" class="topic-card card-patriot">
+        <div>
+          <div class="card-top">
+            <span class="card-num">13</span>
+            <span class="card-id-tag tag-patriot">Patriotic</span>
+          </div>
+          <div class="card-title">Color It Green</div>
+          <div class="card-value">Respect for Culture and the Environment.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic14.html" class="topic-card card-patriot">
+        <div>
+          <div class="card-top">
+            <span class="card-num">14</span>
+            <span class="card-id-tag tag-patriot">Patriotic</span>
+          </div>
+          <div class="card-title">Live Out Loud</div>
+          <div class="card-value">Excellence in serving others.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── 100% FREE (15–17) ── -->
+      <a href="topic15.html" class="topic-card card-free">
+        <div>
+          <div class="card-top">
+            <span class="card-num">15</span>
+            <span class="card-id-tag tag-free">100% Free</span>
+          </div>
+          <div class="card-title">The Best Gift</div>
+          <div class="card-value">Appreciating God's Design.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic16.html" class="topic-card card-free">
+        <div>
+          <div class="card-top">
+            <span class="card-num">16</span>
+            <span class="card-id-tag tag-free">100% Free</span>
+          </div>
+          <div class="card-title">A Matter of Integrity</div>
+          <div class="card-value">Value of Honor and Integrity.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic17.html" class="topic-card card-free">
+        <div>
+          <div class="card-top">
+            <span class="card-num">17</span>
+            <span class="card-id-tag tag-free">100% Free</span>
+          </div>
+          <div class="card-title">He Recognized True Worth</div>
+          <div class="card-value">Appreciating our Worth and Value as God's Creation.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── SINGLE-MINDED FOR GOD (18–20) ── -->
+      <a href="topic18.html" class="topic-card card-singleminded">
+        <div>
+          <div class="card-top">
+            <span class="card-num">18</span>
+            <span class="card-id-tag tag-singleminded">Single Minded</span>
+          </div>
+          <div class="card-title">My Prayer Life</div>
+          <div class="card-value">Growing in our Prayer Life.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic19.html" class="topic-card card-singleminded">
+        <div>
+          <div class="card-top">
+            <span class="card-num">19</span>
+            <span class="card-id-tag tag-singleminded">Single Minded</span>
+          </div>
+          <div class="card-title">S.W.O.T Me</div>
+          <div class="card-value">Knowing Oneself.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic20.html" class="topic-card card-singleminded">
+        <div>
+          <div class="card-top">
+            <span class="card-num">20</span>
+            <span class="card-id-tag tag-singleminded">Single Minded</span>
+          </div>
+          <div class="card-title">See Me Through</div>
+          <div class="card-value">Knowing oneself more through others.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <!-- ── SOURCE OF UNITY (21–23) ── -->
+      <a href="topic21.html" class="topic-card card-unity">
+        <div>
+          <div class="card-top">
+            <span class="card-num">21</span>
+            <span class="card-id-tag tag-unity">Unity</span>
+          </div>
+          <div class="card-title">Picture Perfect</div>
+          <div class="card-value">Appreciation for God's Plan for the Family.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic22.html" class="topic-card card-unity">
+        <div>
+          <div class="card-top">
+            <span class="card-num">22</span>
+            <span class="card-id-tag tag-unity">Unity</span>
+          </div>
+          <div class="card-title">Forever Gift</div>
+          <div class="card-value">Seeking the good in our own family.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+      <a href="topic23.html" class="topic-card card-unity">
+        <div>
+          <div class="card-top">
+            <span class="card-num">23</span>
+            <span class="card-id-tag tag-unity">Unity</span>
+          </div>
+          <div class="card-title">Somewhere Out There</div>
+          <div class="card-value">Appreciating the bigger family of CFC and YFC.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-arrow">Explore</span>
+        </div>
+      </a>
+
+    </div><!-- /topics-grid -->
+  </div><!-- /year-block -->
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">SOUTH <span>A</span> — Cluster 1</div>
+      <ul class="footer-links">
+        <li><a href="trial.html">Home</a></li>
+        <li><a href="trial.html#events">Events</a></li>
+        <li><a href="trial.html#contact">Contact</a></li>
+        <li><a href="https://cfcyouthforchrist.net/" target="_blank" rel="noopener noreferrer">YFC Philippines</a></li>
+      </ul>
+      <div class="footer-copy">© 2026 South A Cluster 1 — Youth For Christ Philippines</div>
+    </div>
+  </footer>
+
+  <div class="page-bottom"></div>
+
+  <script>
+    // ── Mobile nav toggle ──────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>

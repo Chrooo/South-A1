@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 16: A Matter of Integrity | South A Cluster 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* PAGE ROOT VARIABLES */
+:root {
+  /* 100% Free identity palette */
+  --accent:        #8B5CF6;
+  --accent-soft:   #F5F3FF;
+  --accent-border: #D4C9FD;
+  --accent-text:   #4C1D95;
+  --accent-dim:    rgba(139,92,246,0.10);
+
+  --charcoal:   #2E2E2E;
+  --gray:       #6B7280;
+  --gray-light: #9CA3AF;
+  --line:       rgba(46,46,46,0.1);
+  --white:      #FFFFFF;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+/* PAGE LAYOUT */
+body {
+  font-family: var(--font-body);
+  background: #f7f5ff;
+  color: var(--charcoal);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: linear-gradient(135deg, #f3f0ff 0%, #ddd6fe 100%);
+  pointer-events: none;
+}
+.page-shell { position: relative; z-index: 1; }
+
+/* ── HEADER / NAV ── */
+/* HEADER & NAV */
+.page-header {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  max-width: 1180px; margin: 0 auto;
+}
+.brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 2rem;
+}
+.brand-row a {
+  color: var(--charcoal); text-decoration: none;
+  font-family: var(--font-display); font-size: 1.1rem;
+}
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  padding: 0.65rem 0.85rem; border-radius: 999px;
+  transition: background 0.25s, color 0.25s;
+}
+.nav-links a:hover { background: rgba(139,92,246,0.1); color: var(--charcoal); }
+
+/* ── IDENTITY BADGE ── */
+.identity-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  color: var(--accent-text); border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 12px; margin-bottom: 1rem;
+}
+.identity-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── HERO ── */
+/* HERO SECTION */
+.hero {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 3rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+}
+@media (max-width: 768px) { .hero { grid-template-columns: 1fr; gap: 2rem; } }
+
+.topic-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.8rem;
+}
+.topic-tag::before { content: ''; width: 20px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+.topic-number {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 0.85;
+  color: rgba(139,92,246,0.12);
+  margin-bottom: -1.5rem; display: block;
+}
+/* HERO TITLE */
+.topic-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1; margin-bottom: 1.5rem;
+}
+.meta-strip { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+.meta-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.2rem;
+}
+.meta-value { font-size: 1rem; color: var(--charcoal); font-weight: 500; }
+.meta-value em { font-style: italic; color: var(--gray); }
+
+.source-badge {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); margin-bottom: 0.75rem; display: block;
+}
+
+/* ── MANUAL CARD ── */
+.manual-card {
+  background: var(--white);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 16px; padding: 1.75rem 2rem;
+  box-shadow: 0 16px 40px rgba(139,92,246,0.10);
+  position: relative; overflow: hidden;
+}
+.manual-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--accent); border-radius: 16px 16px 0 0;
+}
+.manual-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.manual-source-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); background: rgba(46,46,46,0.05); padding: 0.3rem 0.6rem; border-radius: 999px;
+}
+.manual-year-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 1px; }
+.manual-card-title { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 0.3rem; }
+.manual-card-sub { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.5rem; font-style: italic; }
+.divider { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+
+/* ── CONTENT GRID ── */
+/* CONTENT AREA */
+.content-area {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+}
+@media (max-width: 768px) { .content-area { grid-template-columns: 1fr; } }
+
+.content-card {
+  background: var(--white);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 20px; padding: 1.75rem 2rem;
+  box-shadow: 0 10px 24px rgba(139,92,246,0.07);
+}
+.content-card.full-width { grid-column: 1 / -1; }
+
+.content-card h3 {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent-text); font-weight: 700; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.content-card h3::before { content: ''; width: 16px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+/* ── NUMBER ACCENT ── */
+.number-accent {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-text);
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  margin-right: 0.5rem; flex-shrink: 0;
+  border: 1px solid var(--accent-border);
+}
+.numbered-item { display: flex; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.75; }
+.numbered-item-text { flex: 1; }
+
+/* ── SCRIPTURE BLOCK ── */
+.scripture-block {
+  background: var(--accent-dim);
+  border: 1px dashed var(--accent-border);
+  border-radius: 12px; padding: 1rem 1.25rem;
+  font-size: 0.88rem; font-style: italic; line-height: 1.85;
+  color: var(--gray); margin-top: 0.75rem;
+}
+.scripture-block strong {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--accent-text); font-weight: 700; margin-bottom: 0.35rem; font-style: normal;
+}
+
+/* ── BACK LINK ── */
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: var(--accent-text); font-weight: 700; text-decoration: none; font-size: 0.95rem;
+  transition: gap 0.2s;
+}
+.back-link:hover { gap: 0.85rem; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+    <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="brand-row">
+      <a href="household-manual.html">← South A Cluster 1</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#identities">Identities</a>
+        <a href="index.html#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+        <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="identity-badge"><span class="identity-badge-dot"></span>100% Free</div>
+      <div class="topic-tag">Household Manual · Year 1</div>
+      <span class="topic-number">16</span>
+      <h1 class="topic-title">A Matter of Integrity</h1>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <div class="meta-label">Value</div>
+          <div class="meta-value">Value of Honor and Integrity.</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Anchor Verse</div>
+          <div class="meta-value"><em>"The integrity of the upright guides them, but the unfaithful are destroyed by their duplicity." (Proverbs 11:1–6)</em></div>
+        </div>
+      </div>
+      <a href="household-manual.html" class="back-link">← Back to Household Manual</a>
+    </div>
+
+    <div class="hero-right">
+      <span class="source-badge">Source · CFC Youth for Christ · Household Assembly Manual</span>
+      <div class="manual-card">
+        <div class="manual-card-header">
+          <span class="manual-source-tag">CFC · Youth for Christ</span>
+          <span class="manual-year-tag">Year 1</span>
+        </div>
+        <div class="manual-card-title">Topic 16</div>
+        <div class="manual-card-sub">Household Assembly Manual</div>
+        <hr class="divider">
+        <p style="font-size:0.9rem; color:var(--gray); line-height:1.8;">
+          Integrity is not just about avoiding dishonesty — it is about choosing what is right in every situation. This topic challenges us to live a life of honor that pleases God and leads to something truly meaningful.
+        </p>
+      </div>
+    </div>
+  </section>
+
+        <!-- CONTENT -->
+  <section class="content-area">
+
+    <!-- Objectives -->
+    <div class="content-card">
+      <h3>Objectives</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">To understand what Integrity is and the value that it promotes.</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">To live a life of integrity and honor.</span></div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">To discover how we can overcome the challenges to living a life of integrity and honor.</span></div>
+    </div>
+
+    <!-- Mechanics -->
+    <div class="content-card">
+      <h3>Mechanics</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Beforehand, the Household Head researches a story about Integrity.</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Read this to the household.</span></div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Proceed to the Guide Questions for group sharing and discussion.</span></div>
+    </div>
+
+    <!-- Anchor Verse — full width -->
+    <div class="content-card full-width">
+      <h3>Anchor Verse</h3>
+      <div class="scripture-block" style="margin-top:0;">
+        <strong>Proverbs 11:1–6</strong>
+        "The integrity of the upright guides them, but the unfaithful are destroyed by their duplicity."
+      </div>
+    </div>
+
+    <!-- Guide Questions -->
+    <div class="content-card">
+      <h3>Guide Questions</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">What are three (3) areas in your life in wherein your integrity was tested/seems to be continually tested as of the present?</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">How did you deal/how are you dealing with these three (3) areas?</span></div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Why do you think that your integrity is important as a child of God?</span></div>
+    </div>
+
+    <!-- Lessons -->
+    <div class="content-card">
+      <h3>Lessons</h3>
+      <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Integrity is having a clear conscience, free from guilt. In a life full of choices, it is all about choosing what is right.</span></div>
+      <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Integrity is our priority; not only because we fear the consequences of its opposite (dishonesty), but more so because living out Integrity is a great honor that pleases God, and leads us to a meaningful life.</span></div>
+      <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Integrity is a way to live out our faith.</span></div>
+    </div>
+
+    <!-- Action Plan — full width -->
+    <div class="content-card full-width">
+      <h3>Action Plan</h3>
+      <div class="numbered-item">
+        <span class="number-accent">1</span>
+        <span class="numbered-item-text">On a piece of paper, write down the three areas of your life where your integrity is tested. Across each one, state a resolution that would allow you to avoid the temptation of being tested in that area.</span>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>

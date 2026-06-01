@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 2: When I'm With You | South A Cluster 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* PAGE ROOT VARIABLES */
+:root {
+  --blue: #2244AA;
+  --blue-soft: #EEF4FF;
+  --charcoal: #2E2E2E;
+  --gray: #6B7280;
+  --gray-light: #9CA3AF;
+  --line: rgba(46,46,46,0.1);
+  --white: #FFFFFF;
+  --cream: #FAF9F7;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+/* PAGE LAYOUT */
+body {
+  font-family: var(--font-body);
+  background: #fbf8f6;
+  color: var(--charcoal);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #EEF4FF 0%, #BFCFFF 100%);
+  pointer-events: none;
+}
+.page-shell { position: relative; z-index: 1; }
+/* HEADER & NAV */
+.page-header {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem);
+  max-width: 1180px; margin: 0 auto;
+}
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.brand-row a { color: var(--charcoal); text-decoration: none; font-family: var(--font-display); font-size: 1.1rem; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--gray); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  padding: 0.65rem 0.85rem; border-radius: 999px; transition: background 0.25s, color 0.25s;
+}
+.nav-links a:hover { background: rgba(200,34,28,0.08); color: var(--charcoal); }
+/* HERO SECTION */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 768px) { .hero { grid-template-columns: 1fr; gap: 2rem; } }
+.topic-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 0.8rem;
+}
+.topic-tag::before { content: ''; width: 20px; height: 2px; background: var(--blue); border-radius: 2px; }
+.topic-number {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 0.85;
+  color: rgba(34, 68, 170, 0.08);
+  margin-bottom: -1.5rem;
+  display: block;
+}
+/* HERO TITLE */
+.topic-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.meta-strip {
+  display: flex; flex-direction: column; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.meta-label {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue); font-weight: 700; margin-bottom: 0.2rem;
+}
+.meta-value { font-size: 1rem; color: var(--charcoal); font-weight: 500; }
+.meta-value em { font-style: italic; color: var(--gray); }
+.source-badge {
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); margin-bottom: 0.75rem; display: block;
+}
+.manual-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 16px 40px rgba(46,46,46,0.07);
+  position: relative;
+  overflow: hidden;
+}
+.manual-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--blue);
+  border-radius: 16px 16px 0 0;
+}
+.manual-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.manual-source-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gray-light); background: rgba(46,46,46,0.05); padding: 0.3rem 0.6rem; border-radius: 999px;
+}
+.manual-year-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; color: var(--blue); letter-spacing: 1px;
+}
+.manual-card-title {
+  font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 0.3rem;
+}
+.manual-card-sub { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.5rem; font-style: italic; }
+.divider { border: none; border-top: 1px solid var(--line); margin: 1.25rem 0; }
+/* CONTENT AREA */
+.content-area {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 768px) { .content-area { grid-template-columns: 1fr; } }
+.content-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 10px 24px rgba(46,46,46,0.04);
+}
+.content-card.full-width { grid-column: 1 / -1; }
+.content-card h3 {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--blue); font-weight: 700; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.content-card h3::before { content: ''; width: 16px; height: 2px; background: var(--blue); border-radius: 2px; }
+.content-card ol, .content-card ul {
+  padding-left: 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.content-card li {
+  font-size: 0.95rem; color: var(--charcoal); line-height: 1.75;
+}
+.content-card li::marker { color: var(--blue); font-weight: 700; }
+.number-accent {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--blue-soft); color: var(--blue);
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  margin-right: 0.5rem; flex-shrink: 0;
+}
+.numbered-item { display: flex; align-items: flex-start; gap: 0; margin-bottom: 0.8rem; font-size: 0.95rem; line-height: 1.75; }
+.numbered-item-text { flex: 1; }
+.back-wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: var(--blue); font-weight: 700; text-decoration: none; font-size: 0.95rem;
+  transition: gap 0.2s;
+}
+.back-link:hover { gap: 0.85rem; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+    <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="brand-row">
+      <a href="household-manual.html">← South A Cluster 1</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#identities">Identities</a>
+        <a href="index.html#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+        <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="topic-tag">Household Manual · Year 1</div>
+      <span class="topic-number">02</span>
+      <h1 class="topic-title">When I'm With You</h1>
+      <div class="meta-strip">
+        <div class="meta-item">
+          <div class="meta-label">Value</div>
+          <div class="meta-value">Appreciating and living out the joy and beauty of Prayer and Worship.</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Anchor Verse</div>
+          <div class="meta-value"><em>"Rejoice in prayer; being faithful in it with thanksgiving" (Colossians 4:2)</em></div>
+        </div>
+      </div>
+      <!-- BACK LINK -->
+        <div class="back-wrap">
+        <a href="household-manual.html" class="back-link">← Back to Household Manual</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <span class="source-badge">Source · CFC Youth for Christ · Household Assembly Manual (2011 Edition)</span>
+      <div class="manual-card">
+        <div class="manual-card-header">
+          <span class="manual-source-tag">CFC · Youth for Christ</span>
+          <span class="manual-year-tag">Year 1</span>
+        </div>
+        <div class="manual-card-title">Topic 2</div>
+        <div class="manual-card-sub">Household Assembly Manual, 2011 Edition</div>
+        <hr class="divider">
+        <p style="font-size:0.9rem; color:var(--gray); line-height:1.8;">
+          Prayer and Worship are times of intimate connection with God. This topic explores the joy of being with Him daily, deepening our faith and refreshing our spirit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+        <!-- CONTENT -->
+  <section class="content-area">
+    <div class="content-card">
+      <h3>Objectives</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">To see Prayer as a privilege and a gift from God.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">To appreciate the importance of Prayer and Worship in our everyday walk with Jesus.</span></div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3>Mechanics</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Start the Household with a Prayer.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Proceed to sharing using the Guide Questions.</span></div>
+        <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Have a Reflection (e.g. Breathe Heaven or any song that speaks of our need to be with the Lord), and end it with a Worship.</span></div>
+        <div class="numbered-item"><span class="number-accent">4</span><span class="numbered-item-text">Give your members: In His Steps or a good Devotional Book of Prayer Guide (Optional).</span></div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3>Guide Questions</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Think of someone you love to be with or love to spend time with. Why do you love to be with that person?</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">How do you act/behave when you are with that person?</span></div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3>Lessons</h3>
+      <div>
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Praying to the Lord is like being with someone whom we love to be with. We are honest about everything, taking comfort in the thought that He is listening to someone who loves us very much.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">In prayer, the Lord speaks to us in a very personal way. His words of affirmation and love relieve us of our concerns and refresh us, making us even more excited to face another day with Him. We bring joy to ourselves when we pray. More than that, we bring joy to the Lord.</span></div>
+        <div class="numbered-item"><span class="number-accent">3</span><span class="numbered-item-text">Let us be like David who rejoices whenever He is in the presence of the Lord. Let us be excited to worship God everyday of our lives.</span></div>
+        <div class="numbered-item"><span class="number-accent">4</span><span class="numbered-item-text">"Then David, girt with a linen apron, came dancing before the Lord with abandon, as he and all the Israelites were bringing up the ark of the Lord with shouts of joy and the sound of the horn." (2 Sam 6:14-15)</span></div>
+      </div>
+    </div>
+
+    <div class="content-card full-width">
+      <h3>Action Plans</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="numbered-item"><span class="number-accent">1</span><span class="numbered-item-text">Write a journal entry after/during your Daily Prayertime.</span></div>
+        <div class="numbered-item"><span class="number-accent">2</span><span class="numbered-item-text">Find your own "Love Song" for God. It could be a popular secular song (e.g. The Way You Look at Me, The Reason by Hoobastank, etc.), Christian-Gospel Music, or your own original composition.</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

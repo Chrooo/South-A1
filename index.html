@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>South A Cluster 1 | Youth For Christ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    /* ─── VARIABLES ─────────────────────────────────── */
+    :root {
+      --red:        #C8221C;
+      --red-hover:  #A81A15;
+      --red-soft:   #FCEAEA;
+      --red-muted:  #F5D5D5;
+      --charcoal:   #2E2E2E;
+      --charcoal-2: #444444;
+      --gray:       #6B7280;
+      --gray-light: #9CA3AF;
+      --line:       rgba(46, 46, 46, 0.1);
+      --off-white:  #F8F7F5;
+      --cream:      #FAF9F7;
+      --white:      #FFFFFF;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+    }
+
+    /* ─── RESET ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    ul, ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-mark {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .nav-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--charcoal);
+    }
+
+    .nav-brand-text span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--charcoal); }
+
+    /* CTA button in nav */
+    .nav-cta {
+      background: var(--red) !important;
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 7px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--red-hover) !important; }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      padding: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transform-origin: center;
+      transition:
+        transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity   0.25s ease,
+        width     0.3s  ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 66px; left: 0; right: 0;
+      z-index: 99;
+      padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        max-height     0.4s cubic-bezier(0.23, 1, 0.32, 1),
+        padding-top    0.35s ease,
+        padding-bottom 0.35s ease;
+    }
+
+    .mobile-nav.open {
+      max-height: 500px;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .mobile-nav a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--red); }
+
+    /* ─── BUTTONS ─────────────────────────────────────── */
+    .btn-red,
+    .btn-outline,
+    .btn-white,
+    .btn-outline-red {
+      display: inline-block;
+      padding: 13px 28px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    .btn-white:hover { background: var(--off-white); }
+
+    .btn-outline-red {
+      color: var(--red);
+      border: 1.5px solid var(--red);
+    }
+
+    .btn-outline-red:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      padding: 14px;
+    }
+
+    /* ─── SECTION LABELS (shared) ─────────────────────── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      color: var(--charcoal);
+      margin: 0 0 1rem;
+    }
+
+    /* Generic section padding */
+    .section {
+      padding:
+        clamp(4rem, 8vw, 6.5rem)
+        clamp(1.5rem, 6vw, 5rem);
+    }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      padding-top: 66px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Background layers */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-color: #1a1a1a;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-position: 0% 50%;
+      background-size: 150% auto;
+      background-repeat: no-repeat;
+      opacity: 0;
+    }
+
+    .hero-bg-layer.layer-1 {
+      background-image: url('assets/herobg.svg');
+      animation:
+        pan-bg   14s ease-in-out infinite alternate 0s,
+        bg-fade-1 42s ease-in-out infinite both 0s;
+    }
+
+    .hero-bg-layer.layer-2 {
+      background-image: url('assets/bg2.svg');
+      animation:
+        pan-bg    14s ease-in-out infinite alternate 14s,
+        bg-fade-2 42s ease-in-out infinite both 0s;
+    }
+
+    .hero-bg-layer.layer-3 {
+      background-image: url('assets/bg3.svg');
+      animation:
+        pan-bg    14s ease-in-out infinite alternate 28s,
+        bg-fade-3 42s ease-in-out infinite both 0s;
+    }
+
+    @keyframes bg-fade-1 {
+      0%, 33%    { opacity: 1; }
+      34%, 100%  { opacity: 0; }
+    }
+
+    @keyframes bg-fade-2 {
+      0%, 33%   { opacity: 0; }
+      34%, 66%  { opacity: 1; }
+      67%, 100% { opacity: 0; }
+    }
+
+    @keyframes bg-fade-3 {
+      0%, 66%  { opacity: 0; }
+      67%, 100% { opacity: 1; }
+    }
+
+    @keyframes pan-bg {
+      from { background-position: 0%   50%; }
+      to   { background-position: 100% 50%; }
+    }
+
+    /* Overlay gradients on hero-bg */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.45) 55%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--red);
+      z-index: 1;
+    }
+
+    /* Hero text content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 7vw, 5.5rem);
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      padding: 6px 14px;
+      background: rgba(200, 34, 28, 0.25);
+      border: 1px solid rgba(200, 34, 28, 0.5);
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 11vw, 9rem);
+      color: var(--white);
+      line-height: 0.88;
+      letter-spacing: 2px;
+      margin: 0 0 0.3rem;
+      text-shadow: 0 2px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-title .slash { color: var(--red); }
+
+    .hero-cluster {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.2vw, 1.6rem);
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 8px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 2px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-body {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1rem;
+      max-width: 420px;
+      margin-bottom: 2.2rem;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Floating verse card */
+    .hero-verse-float {
+      position: absolute;
+      bottom: 2.5rem;
+      right: clamp(1.5rem, 5vw, 3.5rem);
+      z-index: 2;
+      max-width: 240px;
+      padding: 1.1rem 1.4rem;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+    }
+
+    .hero-verse-text {
+      font-style: italic;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+      margin: 0 0 0.4rem;
+    }
+
+    .hero-verse-ref {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--red);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ─── TICKER ─────────────────────────────────────── */
+    .ticker {
+      background: var(--charcoal);
+      overflow: hidden;
+      padding: 21px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-inner {
+      display: flex;
+      width: fit-content;
+      animation: ticker 32s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 3px;
+      padding: 0 4rem;
+    }
+
+    .ticker-dot {
+      color: var(--red);
+      margin-right: 2rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────── */
+    .about { background: var(--off-white); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .about-logo-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.8rem 2.2rem;
+      box-shadow: 0 4px 28px rgba(46, 46, 46, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-body {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-body strong { color: var(--charcoal); font-weight: 600; }
+
+    .about-link {
+      display: inline-flex;
+      margin-top: 0.8rem;
+      color: var(--red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .about-link:hover { text-decoration: underline; }
+
+    /* ─── PROGRAMS / IDENTITIES ──────────────────────── */
+    .programs { background: var(--white); }
+
+    .programs-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .program-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 2rem 1.8rem;
+      border: 1.5px solid transparent;
+      transition:
+        border-color 0.25s,
+        box-shadow   0.25s,
+        transform    0.2s;
+    }
+
+    .program-card:hover {
+      border-color: var(--red);
+      box-shadow: 0 6px 24px rgba(200, 34, 28, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .program-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: rgba(46, 46, 46, 0.07);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .program-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--red-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      transition: background 0.25s;
+    }
+
+    .program-card:hover .program-icon { background: var(--red); }
+
+    .program-icon svg {
+      width: 19px;
+      height: 19px;
+      color: var(--red);
+      transition: color 0.25s;
+    }
+
+    .program-card:hover .program-icon svg { color: var(--white); }
+
+    .program-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      color: var(--charcoal);
+      margin-bottom: 0.6rem;
+    }
+
+    .program-desc {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 1.3rem;
+    }
+
+    .program-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--white);
+      color: var(--gray-light);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+    }
+
+    /* ─── VERSE BAND ─────────────────────────────────── */
+    .verse-band {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding:
+        clamp(3.5rem, 7vw, 5.5rem)
+        clamp(1.5rem, 6vw, 5rem);
+      background: var(--red-soft);
+      border-top: 1px solid var(--red-muted);
+      border-bottom: 1px solid var(--red-muted);
+    }
+
+    .verse-mark {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      color: var(--red);
+      opacity: 0.18;
+      line-height: 0.7;
+      user-select: none;
+    }
+
+    .verse-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .verse-ref {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ─── EVENTS ─────────────────────────────────────── */
+    .events-section { background: var(--white); }
+
+    .events-list {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.2rem 1.8rem;
+      background: var(--cream);
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      transition:
+        border-color 0.2s,
+        background   0.2s,
+        transform    0.2s;
+    }
+
+    .event-row:hover {
+      border-color: var(--red);
+      background: var(--white);
+      transform: translateX(4px);
+    }
+
+    .event-day {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .event-month {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      color: var(--gray-light);
+      text-transform: uppercase;
+    }
+
+    .event-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      margin-bottom: 2px;
+    }
+
+    .event-place {
+      font-size: 0.8rem;
+      color: var(--gray-light);
+    }
+
+    .event-badge {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--red-soft);
+      color: var(--red);
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    /* ─── JOIN BAND ───────────────────────────────────── */
+    .join-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      padding:
+        clamp(3.5rem, 7vw, 5.5rem)
+        clamp(1.5rem, 6vw, 5rem);
+      background: var(--charcoal);
+    }
+
+    .join-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(200, 34, 28, 0.8);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .join-label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .join-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      color: var(--white);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .join-sub {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+      max-width: 420px;
+      line-height: 1.8;
+    }
+
+    .join-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact-section {
+      display: block;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(3rem, 6vw, 5rem);
+      background: var(--red-soft);
+    }
+
+    .contact-desc {
+      color: var(--gray);
+      font-size: 0.96rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      background: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-icon.contact-icon-facebook {
+      background: #1877F2;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .contact-text-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2px;
+    }
+
+    .contact-text-value {
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .contact-link {
+      color: var(--charcoal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-link:hover { text-decoration: underline; }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      padding: 2.8rem clamp(1.5rem, 6vw, 5rem);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 3px;
+    }
+
+    .footer-brand span { color: var(--red); }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ─── REVEAL ANIMATION ───────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition:
+        opacity   0.75s ease,
+        transform 0.75s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 920px) {
+      .hero-verse-float { display: none; }
+      .about-inner      { grid-template-columns: 1fr; }
+      .about-logo-card  { max-width: 220px; }
+      .verse-band       { grid-template-columns: 1fr; gap: 0.5rem; }
+      .verse-mark       { font-size: 5rem; }
+      .contact-section  { grid-template-columns: 1fr; }
+      .join-band        { text-align: center; justify-content: center; }
+    }
+
+    @media (max-width: 680px) {
+      .reveal        { transform: translateY(20px); }
+      .reveal.visible { transform: translateY(0); }
+      .nav-links     { display: none; }
+      .hamburger     { display: flex; }
+      .event-row     { grid-template-columns: 60px 1fr; }
+      .event-badge   { display: none; }
+      .footer-inner  { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <div class="nav-mark">
+        <img src="assets/navlog.png" alt="South A Logo" width="93" height="93">
+      </div>
+      <div class="nav-brand-text">
+        CFC - YFC SOUTH <span>A</span> CLUSTER 1
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#identities">Identities</a></li>
+      <li><a href="index.html#events">Events</a></li>
+      <li><a href="household-manual.html">Household Manual</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Get Involved</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html#about"      onclick="closeMobileNav()">About</a>
+    <a href="index.html#identities" onclick="closeMobileNav()">Identities</a>
+    <a href="index.html#events"     onclick="closeMobileNav()">Events</a>
+    <a href="household-manual.html" onclick="closeMobileNav()">Household Manual</a>
+    <a href="index.html#contact"    onclick="closeMobileNav()">Get Involved</a>
+  </div>
+
+  <!-- ─── HERO ─────────────────────────────────────── -->
+  <section class="hero" id="home">
+
+    <div class="hero-bg">
+      <div class="hero-bg-layer layer-1"></div>
+      <div class="hero-bg-layer layer-2"></div>
+      <div class="hero-bg-layer layer-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Youth For Christ</div>
+      <h1 class="hero-title">SOUTH <span class="slash">A</span></h1>
+      <div class="hero-cluster">CLUSTER 1</div>
+      <div class="hero-divider"></div>
+      <p class="hero-body">
+        We're a community of young people being and bringing Christ wherever we go,
+        living great values of establishing the core values of Fun, Faith, Freedom, Friendship.
+      </p>
+      <div class="hero-actions">
+        <a href="#about"  class="btn-red">Discover More</a>
+        <a href="#events" class="btn-outline">See Events</a>
+      </div>
+    </div>
+
+    <div class="hero-verse-float">
+      <p class="hero-verse-text">"Don't let anyone look down on you because you are young."</p>
+      <div class="hero-verse-ref">1 Timothy 4:12</div>
+    </div>
+
+  </section>
+
+  <!-- ─── TICKER ────────────────────────────────────── -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span class="ticker-dot">✦</span>4Fs of Youth For Christ</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Fun</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Faith</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Friendship</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Freedom</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>South A Cluster 1</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot">✦</span>4Fs of Youth For Christ</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Fun</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Faith</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Friendship</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>Freedom</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span>South A Cluster 1</span>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─────────────────────────────────────── -->
+  <section class="section about" id="about">
+    <div class="about-inner">
+
+      <div class="about-logo-card reveal">
+        <img src="assets/navlog.png" alt="About Logo" width="250" height="250">
+      </div>
+
+      <div class="reveal">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">You belong<br>here.</h2>
+        <p class="about-body">
+          <strong>South A Cluster 1</strong> is part of the Community Based Programs of the
+          Couples for Christ Ministry — Youth for Christ, located in Pilar Village in Las Pinas City.
+        </p>
+        <p class="about-body">
+          Our goal is to evangelize youths from all over our communities and for them to discover
+          the joys of youth, building relationships with their peers, and
+          <strong>building their character and spiritual faith.</strong>
+        </p>
+        <p class="about-body">
+          We are driven by our vision of empowering the youth and for them to bring Christ wherever they are.
+        </p>
+        <a href="https://cfcyouthforchrist.net/" target="_blank" rel="noopener noreferrer" class="about-link">Learn more about YFC Philippines</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── IDENTITIES ────────────────────────────────── -->
+  <section class="section programs" id="identities">
+
+    <div class="programs-header">
+      <div>
+        <div class="section-label reveal">Who We Are</div>
+        <h2 class="section-title reveal">Our Identities</h2>
+      </div>
+      <a href="household-manual.html" class="btn-red">Learn More</a>
+    </div>
+
+    <div class="programs-grid">
+
+      <div class="program-card reveal">
+        <div class="program-num">01</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 4v16M4 12h16"/>
+          </svg>
+        </div>
+        <div class="program-title">Missionary</div>
+        <p class="program-desc">
+          Equipped with a heart for Christ, sharing faith through both word and action
+          in schools and communities.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">02</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <path d="M9 14.5c0-1.38 1.12-2.5 2.5-2.5S14 13.12 14 14.5 12.88 17 11.5 17 9 15.88 9 14.5z"/>
+          </svg>
+        </div>
+        <div class="program-title">Source of Unity in the Family</div>
+        <p class="program-desc">
+          Bringing healing and love to your home, strengthening family bonds through peace
+          and authentic care.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">03</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3h8v4a4 4 0 0 1-4 4 4 4 0 0 1-4-4V3z"/>
+            <path d="M9 7h6M12 11v10M7 21h10"/>
+          </svg>
+        </div>
+        <div class="program-title">Model of Excellence</div>
+        <p class="program-desc">
+          Striving for the best in studies, work, and character — setting the standard
+          through consistent example.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">04</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v14M6 11l6-8 6 8"/>
+          </svg>
+        </div>
+        <div class="program-title">Single-minded for God</div>
+        <p class="program-desc">
+          Fixed on Christ with unwavering commitment, choosing holiness and following His
+          way in every decision.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">05</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 11V7a4 4 0 0 1 8 0"/>
+            <rect x="6" y="11" width="12" height="9" rx="2"/>
+          </svg>
+        </div>
+        <div class="program-title">100% Free</div>
+        <p class="program-desc">
+          Living free from harmful vices and illicit behavior, respecting your body as a
+          sacred temple.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">06</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21c-4-3.28-8-6.5-8-10 0-2.76 2.24-5 5-5 1.66 0 3.12.83 4 2.09C13.88 6.83 15.34 6 17 6c2.76 0 5 2.24 5 5 0 3.5-4 6.72-8 10z"/>
+          </svg>
+        </div>
+        <div class="program-title">Champion of the Poor</div>
+        <p class="program-desc">
+          Standing with the marginalized and vulnerable, restoring hope and dignity through
+          compassionate service.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+      <div class="program-card reveal">
+        <div class="program-num">07</div>
+        <div class="program-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4v16M4 6h12l-3 3 3 3H4"/>
+          </svg>
+        </div>
+        <div class="program-title">Patriot</div>
+        <p class="program-desc">
+          Engaged citizens aware of your nation's needs, reaching out to fellow countrymen
+          as ambassadors of God.
+        </p>
+        <span class="program-tag">Core Identity</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── VERSE ─────────────────────────────────────── -->
+  <div class="verse-band">
+    <div class="verse-mark">"</div>
+    <div class="reveal">
+      <p class="verse-text">
+        Don't let anyone look down on you because you are young, but set an example
+        in speech, conduct, love, faith, and purity.
+      </p>
+      <div class="verse-ref">— 1 Timothy 4:12, NIV</div>
+    </div>
+  </div>
+
+  <!-- ─── EVENTS ────────────────────────────────────── -->
+  <section class="section events-section" id="events">
+    <div class="section-label reveal">Mark Your Calendar</div>
+    <h2 class="section-title reveal">Upcoming Events</h2>
+
+    <div class="events-list reveal">
+
+      <div class="event-row">
+        <div>
+          <div class="event-day">14</div>
+          <div class="event-month">Jun</div>
+        </div>
+        <div>
+          <div class="event-name">Leader's Assembly</div>
+          <div class="event-place">St. John's Hall</div>
+        </div>
+        <div class="event-badge">Formation</div>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <div class="event-day">21</div>
+          <div class="event-month">Jun</div>
+        </div>
+        <div>
+          <div class="event-name">Chapter Assembly</div>
+          <div class="event-place">Multi-Purpose Hall</div>
+        </div>
+        <div class="event-badge">Formation</div>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <div class="event-day">19</div>
+          <div class="event-month">Jul</div>
+        </div>
+        <div>
+          <div class="event-name">Cluster Assembly</div>
+          <div class="event-place">Senior's Hall Pilar</div>
+        </div>
+        <div class="event-badge">Formation</div>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <div class="event-day">16</div>
+          <div class="event-month">Aug</div>
+        </div>
+        <div>
+          <div class="event-name">Chapter Assembly</div>
+          <div class="event-place">Multi-Purpose Hall</div>
+        </div>
+        <div class="event-badge">Formation</div>
+      </div>
+
+      <div class="event-row">
+        <div>
+          <div class="event-day">20</div>
+          <div class="event-month">Sep</div>
+        </div>
+        <div>
+          <div class="event-name">Chapter Assembly</div>
+          <div class="event-place">Multi-Purpose Hall</div>
+        </div>
+        <div class="event-badge">Formation</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── JOIN BAND ─────────────────────────────────── -->
+  <div class="join-band">
+    <div>
+      <div class="join-label">Welcoming All Youths from ages 13 – 21</div>
+      <div class="join-title">
+        Are you ready to be part<br>of a journey with <b>Him</b>?
+      </div>
+    </div>
+    <div class="join-actions">
+      <a href="#contact" class="btn-white">Get In Touch</a>
+      <a href="#events"  class="btn-outline-red">See Events</a>
+    </div>
+  </div>
+
+  <!-- ─── CONTACT ───────────────────────────────────── -->
+  <section class="contact-section" id="contact">
+
+    <div class="contact-info">
+      <div class="section-label">Connect With Us</div>
+      <h2 class="section-title">We'd love to<br>hear from you.</h2>
+      <p class="contact-desc">
+        Whether you want to join our community or just have questions — you can reach out
+        to us through our social media platforms.
+      </p>
+      <div class="contact-details">
+
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-text-label">Location</div>
+            <div class="contact-text-value">Pilar Village, Las Piñas City, Metro Manila, Philippines</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-icon contact-icon-facebook">f</div>
+          <div>
+            <div class="contact-text-label">Facebook</div>
+            <div class="contact-text-value">
+              <a href="https://www.facebook.com/profile.php?id=61568430429519" class="contact-link" target="_blank">CFC YFC South A - Cluster 1</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">SOUTH <span>A</span> — Cluster 1</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#identities">Identities</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://cfcyouthforchrist.net/" target="_blank" rel="noopener noreferrer">YFC Philippines</a></li>
+      </ul>
+      <div class="footer-copy">© 2026 South A Cluster 1 — Youth For Christ Philippines</div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile nav toggle ──────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    // ── Scroll reveal ──────────────────────────────────
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -10% 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  </script>
+
+</body>
+</html>
